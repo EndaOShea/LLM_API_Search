@@ -17,6 +17,9 @@ vlm/glm-5.3-flash (the Legal section there gives positioning and use cases but
 no separate spec table, so Legal inherits the FlashX limits).  The ``llm/``
 path 308-redirects to ``vlm/`` for a vision model, so a stale ``llm/`` link
 still resolves and is not evidence that the model is text-only.
+The split is not strict in the other direction either: glm-5.4 accepts
+image, video and file input (``supports_vision=True``) yet its page lives at
+llm/glm-5.4, and vlm/glm-5.4 404s.
 """
 
 from __future__ import annotations
@@ -35,9 +38,22 @@ _BASE_URL = "https://api.z.ai/api/paas/v4"
 
 _STATIC_MODELS = [
     TextModelInfo(
+        model_id='glm-5.4',
+        display_name='GLM-5.4',
+        description="Z.ai's latest flagship GLM model and the first built on its Loop Transformer architecture (28 layers of the GLM-5 base looped twice, at 750B scale). Native multimodal input (text, images, video, files). 1M token context, up to 128K output. Tool calling (with tool_stream), structured output (JSON), context caching, and always-on thinking (reasoning_effort low/high/max, default max; cannot be disabled); preserved thinking (clear_thinking=false) is on by default from GLM-5.4. Same price as GLM-5.3 (cached input $0.26/Mtok).",
+        context_window=1_000_000,
+        max_output_tokens=128_000,
+        supports_vision=True,
+        supports_tool_use=True,
+        supports_image_generation=False,
+        supports_computer_use=False,
+        input_cost_per_mtok=1.4,
+        output_cost_per_mtok=4.4,
+    ),
+    TextModelInfo(
         model_id='glm-5.3',
         display_name='GLM-5.3',
-        description="Z.ai's latest flagship GLM model, text-only input. 1M token context, up to 128K output. Tool calling and always-on thinking (reasoning_effort low/high/max, default max; cannot be disabled).",
+        description="Z.ai's previous flagship GLM model (superseded by GLM-5.4), text-only input. 1M token context, up to 128K output. Tool calling and always-on thinking (reasoning_effort low/high/max, default max; cannot be disabled).",
         context_window=1_000_000,
         max_output_tokens=128_000,
         supports_vision=False,
@@ -246,19 +262,6 @@ _STATIC_MODELS = [
         supports_computer_use=False,
         input_cost_per_mtok=0.37,
         output_cost_per_mtok=1.25,
-    ),
-    TextModelInfo(
-        model_id='glm-5.4',
-        display_name='GLM-5.4',
-        description='GLM-5.4 text model. Specs and pricing not yet available from official docs (docs.z.ai was unreachable at update time — fill from https://docs.z.ai/guides/llm/glm-5.4 and https://docs.z.ai/guides/overview/pricing).',
-        context_window=None,
-        max_output_tokens=None,
-        supports_vision=False,
-        supports_tool_use=False,
-        supports_image_generation=False,
-        supports_computer_use=False,
-        input_cost_per_mtok=None,  # TODO: add pricing
-        output_cost_per_mtok=None,  # TODO: add pricing
     ),
 ]
 
