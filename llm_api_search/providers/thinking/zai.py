@@ -3,7 +3,8 @@
 Sources:
   https://docs.z.ai/guides/overview/concept-param  (parameter support ranges)
   https://docs.z.ai/guides/capabilities/thinking     (reasoning_effort values)
-Verified: 2026-07-01 (glm-5-turbo re-verified 2026-08-04)
+  https://docs.z.ai/guides/overview/migrate-to-glm-new  (GLM-5.4)
+Verified: 2026-07-01 (glm-5-turbo re-verified 2026-08-04; glm-5.4 2026-12-04)
 
 GLM exposes two distinct thinking controls with different model ranges:
 
@@ -12,11 +13,12 @@ GLM exposes two distinct thinking controls with different model ranges:
     above ONLY. Internally low/medium collapse to high and xhigh collapses to
     max, so only "high" and "max" are natively distinct.
 
-GLM-5.3 and GLM-5.3-Flash also take ``reasoning_effort`` but narrow it to
-``low``/``high``/``max`` (default ``max``) and force thinking on —
-"thinking.type only supports enabled; thinking cannot be disabled".
+GLM-5.4, GLM-5.3 and GLM-5.3-Flash also take ``reasoning_effort`` but narrow
+it to ``low``/``high``/``max`` (default ``max``) and force thinking on —
+"thinking.type only supports enabled; thinking cannot be disabled". The
+thinking page names all three together for both rules.
 
-So glm-5.2 and the glm-5.3 family expose graded ``reasoning_effort``; the older
+So glm-5.2, glm-5.4 and the glm-5.3 family expose graded ``reasoning_effort``; the older
 thinking-capable GLM models expose only the enable/disable toggle.
 """
 
@@ -33,13 +35,15 @@ _GLM_EFFORT = ThinkingConfig(
           "Disable via thinking={type:'disabled'}.",
 )
 
-# GLM-5.3 family: graded reasoning_effort, narrowed levels, thinking forced on.
+# GLM-5.4 and the GLM-5.3 family: graded reasoning_effort, narrowed levels,
+# thinking forced on.
 _GLM_53_EFFORT = ThinkingConfig(
     supported=True, mode=ThinkingMode.EFFORT_LEVELS,
     parameter="reasoning_effort",
     levels=["low", "high", "max"], default_level="max", can_disable=False,
     notes="Graded reasoning_effort, but only low/high/max are accepted on the "
-          "GLM-5.3 family (GLM-5.2's minimal/medium/xhigh/none are not). "
+          "GLM-5.4 and the GLM-5.3 family (GLM-5.2's minimal/medium/xhigh/"
+          "none are not). "
           "Thinking is always on: thinking.type only supports 'enabled'.",
 )
 
@@ -53,6 +57,9 @@ _GLM_TOGGLE = ThinkingConfig(
 )
 
 THINKING_CONFIGS: dict[str, ThinkingConfig] = {
+    # The thinking page groups GLM-5.4 with GLM-5.3/5.3-Flash: forced thinking
+    # (thinking.type 'disabled' errors) and reasoning_effort max/high/low only.
+    "glm-5.4": _GLM_53_EFFORT,
     "glm-5.3": _GLM_53_EFFORT,
     "glm-5.3-flash": _GLM_53_EFFORT,
     # Shares the GLM-5.3-Flash model page (docs.z.ai/guides/vlm/glm-5.3-flash),

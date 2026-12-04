@@ -675,16 +675,16 @@ def test_zai_static_info():
     assert info.name == "Z.ai (GLM)"
     assert info.api_base_url == "https://api.z.ai/api/paas/v4"
     assert info.auth_env_var == "ZAI_API_KEY"
-    # Text-first, glm-5.3 default (Z.ai quickstart model).
+    # Text-first, glm-5.4 default (Z.ai quickstart's first "Choose Model" pick).
     assert isinstance(info.models[0], TextModelInfo)
-    assert info.models[0].model_id == "glm-5.3"
+    assert info.models[0].model_id == "glm-5.4"
     ids = {m.model_id for m in info.models}
     assert {"glm-5.2", "glm-5v-turbo", "cogview-4", "cogvideox-3"} <= ids
     # Vision flag on the vision models.
     vision = {m.model_id for m in info.models
               if isinstance(m, TextModelInfo) and m.supports_vision}
-    assert vision == {"glm-5v-turbo", "glm-4.6v-flash", "glm-5.3-flash",
-                      "glm-5.3-flashx"}
+    assert vision == {"glm-5.4", "glm-5v-turbo", "glm-4.6v-flash",
+                      "glm-5.3-flash", "glm-5.3-flashx"}
     # Correct subtypes for image/video.
     by_id = {m.model_id: m for m in info.models}
     assert isinstance(by_id["cogview-4"], ImageModelInfo)
