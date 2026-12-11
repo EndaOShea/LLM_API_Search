@@ -43,15 +43,15 @@ _STATIC_MODELS = [
     TextModelInfo(
         model_id='gemini-4-argon',
         display_name='Gemini 4 Argon',
-        description='Flagship reasoning model and first of the Gemini 4 family, for complex software engineering, deep math and science, and autonomous multi-step agents. Text/image/video/audio/PDF input, text output. Thinking via thinkingLevel (low/medium/high). 65,536 output tokens by default; long decode raises this to 1,048,576. Computer use is in preview. Implicit caching only. Not on the free tier.',
+        description='Flagship reasoning model and first of the Gemini 4 family, for complex software engineering, deep math and science, and autonomous multi-step agents. Text/image/video/audio/PDF input, text output. Thinking via thinkingLevel (low/medium/high). 65,536 output tokens by default; long decode raises this to 1,048,576. Computer use is in preview. Implicit caching only. Not on the free tier. Deprecated: from 2026-12-15 requests route to Gemini 4 Carbon and are billed at Carbon rates.',
         context_window=1_048_576,
         max_output_tokens=65_536,
         supports_vision=True,
         supports_tool_use=True,
         supports_image_generation=False,
         supports_computer_use=True,
-        input_cost_per_mtok=2.0,  # introductory; $4.00 from 2026-12-01
-        output_cost_per_mtok=10.0,  # introductory; $20.00 from 2026-12-01
+        input_cost_per_mtok=4.0,  # introductory $2.00 ended 2026-11-30; batch $2.00
+        output_cost_per_mtok=20.0,  # introductory $10.00 ended 2026-11-30; batch $10.00
     ),
     TextModelInfo(
         model_id='gemini-4-carbon',
@@ -63,8 +63,8 @@ _STATIC_MODELS = [
         supports_tool_use=True,
         supports_image_generation=False,
         supports_computer_use=True,
-        input_cost_per_mtok=2.0,  # introductory; $4.00 from 2026-12-01
-        output_cost_per_mtok=10.0,  # introductory; $20.00 from 2026-12-01
+        input_cost_per_mtok=4.0,  # introductory $2.00 ended 2026-11-30; batch $2.00
+        output_cost_per_mtok=20.0,  # introductory $10.00 ended 2026-11-30; batch $10.00
     ),
     TextModelInfo(
         model_id='gemini-4-neon',
@@ -1074,6 +1074,14 @@ _STATIC_MODELS = [
         supported_input_formats=[],
         max_file_size_mb=None,
         cost_per_minute=0.0032,
+    ),
+    AudioTranscriptionModelInfo(
+        model_id='gemini-transcribe-live-1',
+        display_name='Gemini Transcribe Live 1',
+        description="Real-time streaming speech-to-text over the Gemini Live API, with interim and finalized transcripts, automatic language detection and code-switching across 88 languages, raw 16-bit PCM input at 8 kHz or 16 kHz (telephony audio included), background noise filtering, custom vocabulary biasing (up to 1,000 terms), and Smart transcription with multi-turn voice editing. Sessions last up to 10 minutes; reconnect for longer streams. Drop-in upgrade from Gemini 3.5 Transcribe Live. Paid tier is $2.50/Mtok audio input and $15.00/Mtok text output; the per-minute rate recorded here is Google's blended estimate at 25 audio tokens/sec in and 175 text tokens/min out. Free of charge on the free tier.",
+        supported_input_formats=[],
+        max_file_size_mb=None,
+        cost_per_minute=0.0064,
     ),
 ]
 

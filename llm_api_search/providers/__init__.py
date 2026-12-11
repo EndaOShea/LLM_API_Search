@@ -116,6 +116,13 @@ LEGACY_MODELS: dict[str, set[str]] = {
         # billed at 1.2 rates.
         "gemini-omni-flash-preview",
         "gemini-omni-1.1-flash",
+        # Gemini 4 Argon is deprecated: from 2026-12-15 its requests route
+        # to gemini-4-carbon and are billed at Carbon rates.
+        "gemini-4-argon",
+        # Google's pricing page calls both "previous-generation" and
+        # recommends gemini-transcribe-1 / gemini-transcribe-live-1.
+        "gemini-3.5-transcribe",
+        "gemini-3.5-transcribe-live",
     },
     "inception": {
         "mercury", "mercury-coder",
