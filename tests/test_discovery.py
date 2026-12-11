@@ -201,6 +201,45 @@ def test_inception_snippets_use_each_models_endpoint():
             assert model_id in snippet
 
 
+def test_google_live_transcription_snippets_stream_over_live_api():
+    """Live transcription models are WebSocket-only, so a ``generateContent``
+    snippet can never work for them. Every language must open a Live session
+    with input transcription and end the audio stream; the non-live
+    transcription models keep the request/response snippet.
+    """
+    from llm_api_search.providers import PROVIDERS
+
+    provider = PROVIDERS["google"]()
+    live_ids = {
+        m.model_id for m in provider.get_static_info().models
+        if m.model_type == ModelType.AUDIO_TRANSCRIPTION and "live" in m.model_id
+    }
+    assert {"gemini-transcribe-live-1", "gemini-3.5-transcribe-live"} <= live_ids
+
+    # Each language's own spelling of "open a Live session", "transcribe the
+    # input audio" and "end the audio stream".
+    markers = {
+        "python": ("live.connect(", "input_audio_transcription", "audio_stream_end=True"),
+        "typescript": ("live.connect(", "inputAudioTranscription", "audioStreamEnd: true"),
+        "javascript": ("live.connect(", "inputAudioTranscription", "audioStreamEnd: true"),
+        "java": ("live.connect(", "inputAudioTranscription(", ".audioStreamEnd(true)"),
+        "cpp": ("BidiGenerateContent", "inputAudioTranscription", "audioStreamEnd"),
+    }
+    assert set(markers) == set(SUPPORTED_LANGUAGES)
+    for model_id in live_ids:
+        for lang, required in markers.items():
+            snippet = provider.get_connection_snippet(model_id, lang)
+            assert model_id in snippet, f"{model_id}/{lang}: model ID missing"
+            for marker in required:
+                assert marker in snippet, f"{model_id}/{lang}: expected {marker!r}"
+            assert "generateContent" not in snippet and "generate_content" not in snippet, (
+                f"{model_id}/{lang}: Live-only model got a generateContent snippet"
+            )
+
+    batch = provider.get_connection_snippet("gemini-transcribe-1", "python")
+    assert "live.connect" not in batch
+
+
 def test_sdk_installs_per_language():
     """Verify sdk_installs contains entries for multiple languages."""
     results = discover(live=False)
