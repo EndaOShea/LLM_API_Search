@@ -160,6 +160,8 @@ Connection snippets are available in five languages:
 | **Java** | Official SDK (Maven/Gradle) | `com.openai:openai-java` |
 | **C++** | REST API via libcurl + nlohmann/json | No official SDK |
 
+Google's Live API transcription models (`gemini-transcribe-live-1`, `gemini-3.5-transcribe-live`) only accept streamed audio over a WebSocket, so their snippets open a Live session, stream raw 16 kHz PCM and print the transcripts as they arrive. The C++ version uses libcurl's WebSocket API, which needs libcurl 7.86 or later.
+
 ### Model types
 
 Models are organized by type, each with type-specific fields and pricing:
