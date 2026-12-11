@@ -1049,6 +1049,15 @@ _STATIC_MODELS = [
         max_images_per_request=None,
         cost_per_image=0.0336,  # 1K standard tier; 2K $0.0504, 4K $0.113
     ),
+    ImageModelInfo(
+        model_id='gemini-nano-banana-3',
+        display_name='Nano Banana 3',
+        description="Successor to Nano Banana 2.1; Google's latest image generation and editing model (GA, December 8, 2026). Supports custom pixel dimensions, binary mask editing, transparency, and layered SVG output. Paid tier only.",
+        supported_sizes=[],
+        supported_qualities=[],
+        max_images_per_request=None,
+        cost_per_image=None,  # TODO: add pricing
+    ),
     VideoModelInfo(
         model_id='gemini-omni-1.2-flash',
         display_name='Gemini Omni 1.2 Flash',
@@ -1058,23 +1067,10 @@ _STATIC_MODELS = [
         cost_per_second=0.07,
         cost_per_video=None,
     ),
-    TextModelInfo(
-        model_id='gemini-nano-banana-3',
-        display_name='Nano Banana 3',
-        description='Gemini Nano Banana 3.',
-        context_window=131_072,
-        max_output_tokens=65_536,
-        supports_vision=False,
-        supports_tool_use=False,
-        supports_image_generation=False,
-        supports_computer_use=False,
-        input_cost_per_mtok=None,  # TODO: add pricing
-        output_cost_per_mtok=None,  # TODO: add pricing
-    ),
     AudioTranscriptionModelInfo(
         model_id='gemini-transcribe-1',
         display_name='Gemini Transcribe 1',
-        description='Gemini Transcribe 1',
+        description="Google's speech-to-text model for pre-recorded audio up to 8 hours long (GA, December 10, 2026); supports 93 languages. Successor to Gemini 3.5 Transcribe with ~37% lower pricing.",
         supported_input_formats=[],
         max_file_size_mb=None,
         cost_per_minute=None,  # TODO: add pricing
@@ -1114,7 +1110,7 @@ class GeminiProvider(Provider):
     def _model_class_for_id(model_id: str):
         if model_id.startswith("imagen-"):
             return ImageModelInfo
-        elif "image" in model_id and model_id.startswith("gemini-"):
+        elif ("image" in model_id or "nano-banana" in model_id) and model_id.startswith("gemini-"):
             return ImageModelInfo
         elif model_id.startswith("gemini-embedding") or model_id.startswith("text-embedding"):
             return EmbeddingModelInfo
