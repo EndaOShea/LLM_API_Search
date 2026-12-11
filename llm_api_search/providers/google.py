@@ -1058,6 +1058,27 @@ _STATIC_MODELS = [
         cost_per_second=0.07,
         cost_per_video=None,
     ),
+    TextModelInfo(
+        model_id='gemini-nano-banana-3',
+        display_name='Nano Banana 3',
+        description='Gemini Nano Banana 3.',
+        context_window=131_072,
+        max_output_tokens=65_536,
+        supports_vision=False,
+        supports_tool_use=False,
+        supports_image_generation=False,
+        supports_computer_use=False,
+        input_cost_per_mtok=None,  # TODO: add pricing
+        output_cost_per_mtok=None,  # TODO: add pricing
+    ),
+    AudioTranscriptionModelInfo(
+        model_id='gemini-transcribe-1',
+        display_name='Gemini Transcribe 1',
+        description='Gemini Transcribe 1',
+        supported_input_formats=[],
+        max_file_size_mb=None,
+        cost_per_minute=None,  # TODO: add pricing
+    ),
 ]
 
 
