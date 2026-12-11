@@ -1049,6 +1049,15 @@ _STATIC_MODELS = [
         max_images_per_request=None,
         cost_per_image=0.0336,  # 1K standard tier; 2K $0.0504, 4K $0.113
     ),
+    ImageModelInfo(
+        model_id='gemini-nano-banana-3',
+        display_name='Nano Banana 3',
+        description='Image generation and conversational editing model with native alpha transparency (RGBA PNG), layer decomposition into 3-6 full-canvas raster layers, object segmentation, layered SVG output, hard binary-mask editing, direct upscaling, search-grounded generation, and configurable thinking (minimal, medium default, high) at 1K, 2K, 4K, and 8K. Paid tier only. Billed per token: $1.50/Mtok input, $7.50/Mtok text and thinking output, $30/Mtok image output.',
+        supported_sizes=[],
+        supported_qualities=[],
+        max_images_per_request=None,
+        cost_per_image=0.0336,  # 1K standard tier; 2K $0.0504, 4K $0.113, 8K $0.3402
+    ),
     VideoModelInfo(
         model_id='gemini-omni-1.2-flash',
         display_name='Gemini Omni 1.2 Flash',
@@ -1057,6 +1066,14 @@ _STATIC_MODELS = [
         supports_audio=True,
         cost_per_second=0.07,
         cost_per_video=None,
+    ),
+    AudioTranscriptionModelInfo(
+        model_id='gemini-transcribe-1',
+        display_name='Gemini Transcribe 1',
+        description="Speech-to-text model for pre-recorded audio up to 8 hours per request, with automatic language detection and code-switching across up to 93 languages, word-level timestamps, speaker diarization (up to 8 speakers, on recordings up to 15 minutes), custom vocabulary biasing (up to 1,000 terms), and Smart transcription with voice editing. Drop-in upgrade from Gemini 3.5 Transcribe. Paid tier is $1.25/Mtok audio input and $7.50/Mtok text output; the per-minute rate recorded here is Google's blended estimate at 25 audio tokens/sec in and 175 text tokens/min out. Free of charge on the free tier.",
+        supported_input_formats=[],
+        max_file_size_mb=None,
+        cost_per_minute=0.0032,
     ),
 ]
 
@@ -1093,7 +1110,7 @@ class GeminiProvider(Provider):
     def _model_class_for_id(model_id: str):
         if model_id.startswith("imagen-"):
             return ImageModelInfo
-        elif "image" in model_id and model_id.startswith("gemini-"):
+        elif ("image" in model_id or "nano-banana" in model_id) and model_id.startswith("gemini-"):
             return ImageModelInfo
         elif model_id.startswith("gemini-embedding") or model_id.startswith("text-embedding"):
             return EmbeddingModelInfo
