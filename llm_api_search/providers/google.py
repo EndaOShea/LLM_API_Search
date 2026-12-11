@@ -1052,11 +1052,11 @@ _STATIC_MODELS = [
     ImageModelInfo(
         model_id='gemini-nano-banana-3',
         display_name='Nano Banana 3',
-        description="Successor to Nano Banana 2.1; Google's latest image generation and editing model (GA, December 8, 2026). Supports custom pixel dimensions, binary mask editing, transparency, and layered SVG output. Paid tier only.",
+        description='Image generation and conversational editing model with native alpha transparency (RGBA PNG), layer decomposition into 3-6 full-canvas raster layers, object segmentation, layered SVG output, hard binary-mask editing, direct upscaling, search-grounded generation, and configurable thinking (minimal, medium default, high) at 1K, 2K, 4K, and 8K. Paid tier only. Billed per token: $1.50/Mtok input, $7.50/Mtok text and thinking output, $30/Mtok image output.',
         supported_sizes=[],
         supported_qualities=[],
         max_images_per_request=None,
-        cost_per_image=None,  # TODO: add pricing
+        cost_per_image=0.0336,  # 1K standard tier; 2K $0.0504, 4K $0.113, 8K $0.3402
     ),
     VideoModelInfo(
         model_id='gemini-omni-1.2-flash',
@@ -1070,10 +1070,10 @@ _STATIC_MODELS = [
     AudioTranscriptionModelInfo(
         model_id='gemini-transcribe-1',
         display_name='Gemini Transcribe 1',
-        description="Google's speech-to-text model for pre-recorded audio up to 8 hours long (GA, December 10, 2026); supports 93 languages. Successor to Gemini 3.5 Transcribe with ~37% lower pricing.",
+        description="Speech-to-text model for pre-recorded audio up to 8 hours per request, with automatic language detection and code-switching across up to 93 languages, word-level timestamps, speaker diarization (up to 8 speakers, on recordings up to 15 minutes), custom vocabulary biasing (up to 1,000 terms), and Smart transcription with voice editing. Drop-in upgrade from Gemini 3.5 Transcribe. Paid tier is $1.25/Mtok audio input and $7.50/Mtok text output; the per-minute rate recorded here is Google's blended estimate at 25 audio tokens/sec in and 175 text tokens/min out. Free of charge on the free tier.",
         supported_input_formats=[],
         max_file_size_mb=None,
-        cost_per_minute=None,  # TODO: add pricing
+        cost_per_minute=0.0032,
     ),
 ]
 
