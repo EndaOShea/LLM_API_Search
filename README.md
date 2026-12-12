@@ -219,7 +219,8 @@ from llm_api_search.providers import get_rate_limits
 limits = get_rate_limits("google")
 
 # Specific tier — Anthropic: start/build/scale, Google: free/tier-1/tier-2/tier-3,
-# OpenAI: tier-1, Inception: free/paid, MiniMax/Qwen: default, Kimi: tier0..tier5,
+# OpenAI: build/launch/grow (plus free on a few audio/embedding models),
+# Inception: free/paid, MiniMax/Qwen: default, Kimi: tier0..tier5,
 # DeepSeek/Z.ai/Mistral: none published
 limits = get_rate_limits("anthropic", "claude-opus-5", tier="start")
 rl = limits["claude-opus-5"]
@@ -229,8 +230,11 @@ print(f"{rl.requests_per_minute} RPM, {rl.input_tokens_per_minute} ITPM")
 free = get_rate_limits("google", "gemini-3.7-flash", tier="free")   # 5 RPM
 paid = get_rate_limits("google", "gemini-3.7-flash", tier="tier-1") # 1000 RPM
 
+# OpenAI Build tier for its default model
+rl = get_rate_limits("openai", "gpt-6.3-astra", tier="build")["gpt-6.3-astra"]  # 5000 RPM, 1M TPM
+
 # Dated snapshots fall back to the base alias automatically
-limits = get_rate_limits("openai", "gpt-4o-2024-08-06", tier="tier-1")
+limits = get_rate_limits("openai", "gpt-5.5-2026-04-23", tier="build")
 ```
 
 ### Thinking configuration

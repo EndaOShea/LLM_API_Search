@@ -43,10 +43,10 @@ def test_get_all_rate_limits():
 
 def test_get_rate_limits_with_tier():
     """Passing tier= should return flat RateLimits, skipping models without that tier."""
-    # Anthropic uses start/build/scale, others use free/paid
+    # Anthropic uses start/build/scale, OpenAI build/launch/grow, others free/paid
     for provider, tier in [
         ("anthropic", "start"),
-        ("openai", "tier-1"),
+        ("openai", "build"),
         ("google", "free"),
         ("inception", "free"),
     ]:
@@ -76,6 +76,20 @@ def test_anthropic_tiers_increase():
         )
 
 
+def test_openai_uses_build_launch_grow_tiers():
+    """OpenAI replaced numbered tiers with Build/Launch/Grow; no tier-1 may linger."""
+    limits = get_rate_limits("openai")
+    for model_id, entry in limits.items():
+        for t in ("build", "launch", "grow"):
+            assert t in entry, f"openai/{model_id}: missing {t}"
+        assert set(entry) <= {"free", "build", "launch", "grow"}, (
+            f"openai/{model_id}: unexpected tier(s) {sorted(entry)}"
+        )
+    rl = get_rate_limits("openai", "gpt-6.3-astra", tier="build")["gpt-6.3-astra"]
+    assert rl.requests_per_minute == 5_000
+    assert rl.tokens_per_minute == 1_000_000
+
+
 def test_get_rate_limit_for_specific_model():
     """Querying a specific model with tier= should return one entry."""
     limits = get_rate_limits("anthropic", "claude-sonnet-4-6", tier="start")
@@ -89,7 +103,7 @@ def test_get_rate_limit_for_specific_model():
 
 def test_dated_snapshot_fallback():
     """A dated snapshot should fall back to the base alias."""
-    limits = get_rate_limits("openai", "gpt-4o-2024-08-06", tier="tier-1")
+    limits = get_rate_limits("openai", "gpt-4o-2024-08-06", tier="build")
     assert "gpt-4o-2024-08-06" in limits
     rl = limits["gpt-4o-2024-08-06"]
     assert isinstance(rl, RateLimit)
