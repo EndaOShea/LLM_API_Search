@@ -60,6 +60,31 @@ LEGACY_MODELS: dict[str, set[str]] = {
         # guide's legacy per-image pricing table.
         "gpt-image-1", "gpt-image-1-mini", "gpt-image-1.5",
         "gpt-image-2", "gpt-image-2-2026-04-21",
+        # Shut down per developers.openai.com/api/docs/models/all (checked
+        # 2026-12-12): they no longer accept requests. GPT-5 base/mini/nano/
+        # pro and o3/o3-pro reached shutdown on 2026-12-11, replaced by
+        # gpt-6.2-sol, gpt-6.1-terra and gpt-6-luna.
+        "gpt-5", "gpt-5-mini", "gpt-5-nano", "gpt-5-pro",
+        "gpt-5-chat-latest", "gpt-5.1-chat-latest", "gpt-5.2-chat-latest",
+        "gpt-5.3-chat-latest",
+        "gpt-5-codex", "gpt-5.1-codex", "gpt-5.1-codex-max", "gpt-5.1-codex-mini",
+        "gpt-5.2-codex",
+        "o3", "o3-pro", "o4-mini",
+        "gpt-4o-search-preview", "gpt-4o-mini-search-preview",
+        "gpt-4o-audio-preview", "gpt-4o-mini-audio-preview",
+        "gpt-4o-realtime-preview", "gpt-4o-mini-realtime-preview",
+        # No longer documented at all (its model page 404s and the full model
+        # list omits it), so its pricing and limits can't be verified.
+        "gpt-5-search-api",
+        # Deprecated text models whose recommended replacement is in the
+        # catalog (deprecations page, checked 2026-12-12): GPT-4o and GPT-4o
+        # mini -> gpt-6-luna (shutdown 2027-01-14); gpt-5.4-nano -> gpt-6-luna
+        # and gpt-5.1 / gpt-5.3-codex -> gpt-6.2-sol (shutdown 2027-04-01).
+        # The deprecated audio models (tts-1, tts-1-hd, gpt-4o-mini-tts,
+        # whisper-1, gpt-4o-*transcribe*) stay visible until their
+        # replacements (gpt-realtime-2.1-mini, gpt-transcribe,
+        # gpt-live-transcribe) are curated.
+        "gpt-4o", "gpt-4o-mini", "gpt-5.1", "gpt-5.3-codex", "gpt-5.4-nano",
     },
     "anthropic": {
         # Claude 3.x (superseded by 4.x)

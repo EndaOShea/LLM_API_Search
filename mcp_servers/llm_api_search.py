@@ -218,7 +218,8 @@ def llm_get_rate_limits(
               Anthropic uses "start", "build", "scale" (no free tier; a fourth
               negotiated "Custom" tier publishes no fixed numbers).
               Google uses "free", "tier-1" through "tier-3".
-              OpenAI uses "tier-1" (baseline only).
+              OpenAI uses "build", "launch", "grow" (plus "free" on a few
+              audio and embedding models).
               Inception uses "free", "paid".
               DeepSeek publishes no numeric rate limits (limits are dynamic
               by server load), so this tool returns no data for DeepSeek models.

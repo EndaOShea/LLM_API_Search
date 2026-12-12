@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.request
 import urllib.error
 
@@ -13,6 +14,71 @@ from llm_api_search.providers.base import (
 )
 
 _STATIC_MODELS = [
+    TextModelInfo(
+        model_id='gpt-6.3-astra',
+        display_name='gpt-6.3-astra',
+        description="OpenAI's flagship and recommended starting model, for complex coding, visual design, and research. Accepts text, image, and audio input; supports persistent reasoning. Reasoning effort spans low through max. Cached input $0.40/1M.",
+        context_window=1_050_000,
+        max_output_tokens=128_000,
+        supports_vision=True,
+        supports_tool_use=True,
+        supports_image_generation=False,
+        supports_computer_use=True,
+        input_cost_per_mtok=8.0,
+        output_cost_per_mtok=40.0,
+    ),
+    TextModelInfo(
+        model_id='gpt-6.2-astra',
+        display_name='gpt-6.2-astra',
+        description='Previous GPT-6 Astra reasoning model for coding, computer use, and document editing. Rejects reasoning effort none. Cached input $0.40/1M.',
+        context_window=1_050_000,
+        max_output_tokens=128_000,
+        supports_vision=True,
+        supports_tool_use=True,
+        supports_image_generation=False,
+        supports_computer_use=True,
+        input_cost_per_mtok=8.0,
+        output_cost_per_mtok=40.0,
+    ),
+    TextModelInfo(
+        model_id='gpt-6.2-sol',
+        display_name='gpt-6.2-sol',
+        description="OpenAI's go-to model for everyday work, from coding to powering agents at scale; balances intelligence and cost. Rejects reasoning effort none. Cached input $0.10/1M.",
+        context_window=1_050_000,
+        max_output_tokens=128_000,
+        supports_vision=True,
+        supports_tool_use=True,
+        supports_image_generation=False,
+        supports_computer_use=True,
+        input_cost_per_mtok=2.0,
+        output_cost_per_mtok=10.0,
+    ),
+    TextModelInfo(
+        model_id='gpt-6.1-sol',
+        display_name='gpt-6.1-sol',
+        description='Near-Astra performance for complex coding, computer use, and professional work at a lower cost. Reasoning effort spans low through max (default medium). Cached input $0.10/1M.',
+        context_window=1_050_000,
+        max_output_tokens=128_000,
+        supports_vision=True,
+        supports_tool_use=True,
+        supports_image_generation=False,
+        supports_computer_use=True,
+        input_cost_per_mtok=2.0,
+        output_cost_per_mtok=10.0,
+    ),
+    TextModelInfo(
+        model_id='gpt-6.1-terra',
+        display_name='gpt-6.1-terra',
+        description='Fast, efficient model for visual reasoning, precise computer use, and clear, natural writing. Reasoning effort spans none through max (default medium). Cached input $0.05/1M.',
+        context_window=1_050_000,
+        max_output_tokens=128_000,
+        supports_vision=True,
+        supports_tool_use=True,
+        supports_image_generation=False,
+        supports_computer_use=True,
+        input_cost_per_mtok=1.0,
+        output_cost_per_mtok=5.0,
+    ),
     TextModelInfo(
         model_id='gpt-6-astra',
         display_name='gpt-6-astra',
@@ -633,7 +699,7 @@ _STATIC_MODELS = [
         model_id='gpt-5.2',
         display_name='gpt-5.2',
         description='Previous frontier model for complex professional work',
-        context_window=1_050_000,
+        context_window=400_000,
         max_output_tokens=128_000,
         supports_vision=True,
         supports_tool_use=True,
@@ -646,7 +712,7 @@ _STATIC_MODELS = [
         model_id='gpt-5.2-2025-12-11',
         display_name='gpt-5.2-2025-12-11',
         description='GPT-5.2 snapshot from December 2025',
-        context_window=1_050_000,
+        context_window=400_000,
         max_output_tokens=128_000,
         supports_vision=True,
         supports_tool_use=True,
@@ -685,7 +751,7 @@ _STATIC_MODELS = [
         model_id='gpt-5.2-pro',
         display_name='gpt-5.2-pro',
         description='GPT-5.2 with increased compute for harder problems',
-        context_window=1_050_000,
+        context_window=400_000,
         max_output_tokens=128_000,
         supports_vision=True,
         supports_tool_use=True,
@@ -698,7 +764,7 @@ _STATIC_MODELS = [
         model_id='gpt-5.2-pro-2025-12-11',
         display_name='gpt-5.2-pro-2025-12-11',
         description='GPT-5.2 Pro snapshot from December 2025',
-        context_window=1_050_000,
+        context_window=400_000,
         max_output_tokens=128_000,
         supports_vision=True,
         supports_tool_use=True,
@@ -841,7 +907,7 @@ _STATIC_MODELS = [
         model_id='gpt-5.5',
         display_name='gpt-5.5',
         description='Frontier model for agentic coding, computer use, professional knowledge work, tool use, and early scientific research',
-        context_window=1_000_000,
+        context_window=1_050_000,
         max_output_tokens=128_000,
         supports_vision=True,
         supports_tool_use=True,
@@ -854,7 +920,7 @@ _STATIC_MODELS = [
         model_id='gpt-5.5-2026-04-23',
         display_name='gpt-5.5-2026-04-23',
         description='Dated snapshot of gpt-5.5 (Apr 23, 2026)',
-        context_window=1_000_000,
+        context_window=1_050_000,
         max_output_tokens=128_000,
         supports_vision=True,
         supports_tool_use=True,
@@ -867,7 +933,7 @@ _STATIC_MODELS = [
         model_id='gpt-5.5-pro',
         display_name='gpt-5.5-pro',
         description='Higher-accuracy GPT-5.5 variant for the hardest questions and demanding professional, legal, education, data science, and research work',
-        context_window=1_000_000,
+        context_window=1_050_000,
         max_output_tokens=128_000,
         supports_vision=True,
         supports_tool_use=True,
@@ -880,7 +946,7 @@ _STATIC_MODELS = [
         model_id='gpt-5.5-pro-2026-04-23',
         display_name='gpt-5.5-pro-2026-04-23',
         description='Dated snapshot of gpt-5.5-pro (Apr 23, 2026)',
-        context_window=1_000_000,
+        context_window=1_050_000,
         max_output_tokens=128_000,
         supports_vision=True,
         supports_tool_use=True,
@@ -1285,15 +1351,15 @@ _STATIC_MODELS = [
     TextModelInfo(
         model_id='gpt-5.6-sol',
         display_name='gpt-5.6-sol',
-        description='Frontier model for complex professional work; flagship of the GPT-5.6 family (the gpt-5.6 alias routes here)',
+        description='Frontier model for complex professional work; flagship of the GPT-5.6 family (the gpt-5.6 alias routes here). Cached input $0.50/1M.',
         context_window=1_050_000,
         max_output_tokens=128_000,
         supports_vision=True,
         supports_tool_use=True,
         supports_image_generation=False,
         supports_computer_use=True,
-        input_cost_per_mtok=4.0,
-        output_cost_per_mtok=20.0,
+        input_cost_per_mtok=5.0,
+        output_cost_per_mtok=30.0,
     ),
     ImageModelInfo(
         model_id='gpt-image-2.5-flare',
@@ -1352,6 +1418,20 @@ _STATIC_MODELS = [
 ]
 
 
+# Live /v1/models IDs worth tracking. Numbered GPT generations match by
+# pattern (``gpt-<digit>``) rather than a hard-coded list: the old tuple
+# ``("gpt-5", "gpt-4", ...)`` silently dropped every ``gpt-6*`` model, so
+# GPT-6 Astra/Sol/Luna and the 6.1-6.3 releases never reached the weekly
+# update and had to be found and added by hand.
+_LIVE_GPT_GENERATION_RE = re.compile(r"gpt-\d")
+_LIVE_PREFIXES = ("o3", "o4", "gpt-image-", "tts-", "whisper-", "text-embedding-")
+
+
+def _is_tracked_live_id(model_id: str) -> bool:
+    """True if a live ``/v1/models`` ID belongs to a family the catalog tracks."""
+    return bool(_LIVE_GPT_GENERATION_RE.match(model_id)) or model_id.startswith(_LIVE_PREFIXES)
+
+
 class OpenAIProvider(Provider):
     """OpenAI provider."""
 
@@ -1401,8 +1481,6 @@ class OpenAIProvider(Provider):
         if not api_key:
             return info
 
-        # Well-known model prefixes we care about.
-        _PREFIXES = ("gpt-5", "gpt-4", "o3", "o4", "gpt-image-", "tts-", "whisper-", "text-embedding-")
 
         try:
             req = urllib.request.Request(
@@ -1415,7 +1493,7 @@ class OpenAIProvider(Provider):
             live_models: list[ModelInfo] = []
             for m in data.get("data", []):
                 mid = m.get("id", "")
-                if any(mid.startswith(p) for p in _PREFIXES):
+                if _is_tracked_live_id(mid):
                     model_cls = self._model_class_for_id(mid)
                     live_models.append(model_cls(model_id=mid, display_name=mid))
             if live_models:

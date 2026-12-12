@@ -1,195 +1,333 @@
 """OpenAI rate limits — published API limits per model.
 
-Source: https://platform.openai.com/docs/guides/rate-limits
-Verified: 2026-03-20 (Tier 1 baseline, approximate ranges)
+Source: each model's page, https://developers.openai.com/api/docs/models/<model-id>
+Verified: 2026-12-12
 
-Values are conservative lower bounds from published Tier 1 ranges.
-OpenAI has additional tiers (free, tier-2 through tier-5) not yet captured.
+OpenAI's usage tiers are named Build, Launch and Grow (they replaced the old
+numbered Tier 1-5 scheme). A few audio and embedding pages also publish a Free
+tier; it is recorded only where the page gives numbers. Values are the
+"Standard" (or unlabelled default) table. Some models also publish a separate
+"Long Context" table for requests over 272K input tokens (gpt-5.4, gpt-5.5,
+gpt-5.2-pro, gpt-5.4-pro); those lower limits are not modeled here.
 """
 
 from llm_api_search.providers.base import RateLimit
 
 RATE_LIMITS: dict[str, dict[str, RateLimit]] = {
-    # --- GPT-4o family: 500 RPM, 30K TPM, 10K RPD ---
-    "gpt-4o": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+    # --- GPT-6.x family ---
+    "gpt-6.3-astra": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000),
     },
-    "gpt-4o-audio-preview": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+    "gpt-6.2-astra": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000),
     },
-    "gpt-4o-realtime-preview": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+    "gpt-6.2-sol": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000),
     },
-    "gpt-4o-search-preview": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+    "gpt-6.1-sol": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000),
     },
-    # --- GPT-4o-mini family: 500 RPM, 200K TPM, 20K RPD ---
-    "gpt-4o-mini": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
+    "gpt-6.1-terra": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
-    "gpt-4o-mini-audio-preview": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
-    },
-    "gpt-4o-mini-realtime-preview": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
-    },
-    "gpt-4o-mini-search-preview": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
-    },
-    # --- Standard GPT-5 (5, 5.1–5.4 base, chat-latest, search-api): 500 RPM, 500K TPM, 20K RPD ---
-    "gpt-5": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    "gpt-5-chat-latest": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    "gpt-5-search-api": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    "gpt-5.1": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    "gpt-5.1-chat-latest": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    "gpt-5.2": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    "gpt-5.2-chat-latest": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    "gpt-5.3-chat-latest": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    "gpt-5.4": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    "gpt-5.5": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=20_000),
-    },
-    # --- GPT-5.6 family (per model pages, 2026-07): 500 RPM, 500K TPM; no RPD published ---
-    "gpt-5.6-sol": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, batch_queue_limit=1_500_000),
-    },
-    "gpt-5.6-terra": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, batch_queue_limit=1_500_000),
-    },
-    "gpt-5.6-luna": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, batch_queue_limit=5_000_000),
-    },
-    # --- GPT-6 family (model page, 2026-09): 500 RPM, 500K TPM; no RPD published ---
     "gpt-6-astra": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, batch_queue_limit=1_500_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
     "gpt-6-sol": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, batch_queue_limit=1_500_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
     "gpt-6-luna": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, batch_queue_limit=5_000_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=180_000_000, batch_queue_limit=15_000_000_000),
     },
-    # --- GPT-5 mini/nano: 500 RPM, 500K TPM, 50K RPD ---
-    "gpt-5-mini": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=50_000),
+    # --- GPT-5.6 family ---
+    "gpt-5.6-sol": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
-    "gpt-5-nano": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=50_000),
+    "gpt-5.6-terra": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
-    "gpt-5.4-mini": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=50_000),
+    "gpt-5.6-luna": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=180_000_000, batch_queue_limit=15_000_000_000),
     },
-    "gpt-5.4-nano": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=500_000, requests_per_day=50_000),
+    # --- GPT-5.x base, pro, mini/nano and chat-latest ---
+    "gpt-5": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
-    # --- GPT-5 pro (heavy): 500 RPM, 30K TPM, 10K RPD ---
+    "gpt-5.1": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5.2": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5.4": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5.5": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
+    },
     "gpt-5-pro": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=30_000_000, batch_queue_limit=5_000_000_000),
     },
     "gpt-5.2-pro": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=30_000_000, batch_queue_limit=5_000_000_000),
     },
     "gpt-5.4-pro": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+        "build": RateLimit(requests_per_minute=500, tokens_per_minute=100_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=1_000, tokens_per_minute=400_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=1_500, tokens_per_minute=4_000_000, batch_queue_limit=15_000_000_000),
     },
     "gpt-5.5-pro": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+        "build": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, batch_queue_limit=1_000_000),
+        "launch": RateLimit(requests_per_minute=1_000, tokens_per_minute=1_000_000, batch_queue_limit=20_000_000),
+        "grow": RateLimit(requests_per_minute=2_000, tokens_per_minute=4_000_000, batch_queue_limit=1_500_000_000),
     },
-    # --- Codex (all generations): 500 RPM, 200K TPM, 20K RPD ---
+    "gpt-5-mini": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=180_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5-nano": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=180_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5.4-mini": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=180_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5.4-nano": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=180_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5-chat-latest": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5.1-chat-latest": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5.2-chat-latest": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-5.3-chat-latest": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
+    },
+    # --- Codex ---
     "gpt-5-codex": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=10_000_000, batch_queue_limit=15_000_000_000),
     },
     "gpt-5.1-codex": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
     "gpt-5.1-codex-max": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
     "gpt-5.1-codex-mini": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=180_000_000, batch_queue_limit=15_000_000_000),
     },
     "gpt-5.2-codex": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
     "gpt-5.3-codex": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=3_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=15_000, tokens_per_minute=40_000_000, batch_queue_limit=15_000_000_000),
     },
-    # --- Reasoning models ---
+    # --- o-series ---
     "o3": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=30_000_000, batch_queue_limit=5_000_000_000),
     },
     "o3-pro": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=30_000, requests_per_day=10_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=30_000_000, batch_queue_limit=5_000_000_000),
     },
     "o4-mini": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=200_000, requests_per_day=20_000),
+        "build": RateLimit(requests_per_minute=2_000, tokens_per_minute=2_000_000, batch_queue_limit=2_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=150_000_000, batch_queue_limit=15_000_000_000),
     },
-    # --- Image models: 50 RPM, 1K RPD ---
+    # --- GPT-4o family ---
+    "gpt-4o": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=200_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=30_000_000, batch_queue_limit=5_000_000_000),
+    },
+    "gpt-4o-audio-preview": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=450_000, batch_queue_limit=1_350_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000, batch_queue_limit=2_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=30_000_000, batch_queue_limit=5_000_000_000),
+    },
+    "gpt-4o-realtime-preview": {
+        "build": RateLimit(requests_per_minute=400, tokens_per_minute=200_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000),
+        "grow": RateLimit(requests_per_minute=20_000, tokens_per_minute=15_000_000),
+    },
+    "gpt-4o-search-preview": {
+        "build": RateLimit(requests_per_minute=500, tokens_per_minute=45_000),
+        "launch": RateLimit(requests_per_minute=1_000, tokens_per_minute=200_000),
+        "grow": RateLimit(requests_per_minute=1_000, tokens_per_minute=3_000_000),
+    },
+    "gpt-4o-mini": {
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=150_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-4o-mini-audio-preview": {
+        "free": RateLimit(requests_per_minute=3, tokens_per_minute=40_000, requests_per_day=200),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=150_000_000, batch_queue_limit=15_000_000_000),
+    },
+    "gpt-4o-mini-realtime-preview": {
+        "build": RateLimit(requests_per_minute=400, tokens_per_minute=200_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=4_000_000),
+        "grow": RateLimit(requests_per_minute=20_000, tokens_per_minute=15_000_000),
+    },
+    "gpt-4o-mini-search-preview": {
+        "free": RateLimit(requests_per_minute=3, tokens_per_minute=40_000, requests_per_day=200),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=2_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=1_000_000_000),
+        "grow": RateLimit(requests_per_minute=30_000, tokens_per_minute=150_000_000, batch_queue_limit=15_000_000_000),
+    },
+    # --- Image models (TPM and images per minute) ---
     "gpt-image-1": {
-        "tier-1": RateLimit(requests_per_minute=50, requests_per_day=1_000),
+        "build": RateLimit(tokens_per_minute=250_000, images_per_minute=20),
+        "launch": RateLimit(tokens_per_minute=3_000_000, images_per_minute=150),
+        "grow": RateLimit(tokens_per_minute=8_000_000, images_per_minute=250),
     },
     "gpt-image-1-mini": {
-        "tier-1": RateLimit(requests_per_minute=50, requests_per_day=1_000),
+        "build": RateLimit(tokens_per_minute=250_000, images_per_minute=20),
+        "launch": RateLimit(tokens_per_minute=3_000_000, images_per_minute=150),
+        "grow": RateLimit(tokens_per_minute=8_000_000, images_per_minute=250),
     },
     "gpt-image-1.5": {
-        "tier-1": RateLimit(requests_per_minute=50, requests_per_day=1_000),
+        "build": RateLimit(tokens_per_minute=250_000, images_per_minute=20),
+        "launch": RateLimit(tokens_per_minute=3_000_000, images_per_minute=150),
+        "grow": RateLimit(tokens_per_minute=8_000_000, images_per_minute=250),
     },
-    # GPT Image 2 / 2.5 publish TPM/IPM instead (model pages, verified 2026-09-15)
     "gpt-image-2": {
-        "tier-1": RateLimit(tokens_per_minute=100_000, images_per_minute=5),
+        "build": RateLimit(tokens_per_minute=250_000, images_per_minute=20),
+        "launch": RateLimit(tokens_per_minute=3_000_000, images_per_minute=150),
+        "grow": RateLimit(tokens_per_minute=8_000_000, images_per_minute=250),
     },
     "gpt-image-2.5-flare": {
-        "tier-1": RateLimit(tokens_per_minute=100_000, images_per_minute=5),
+        "build": RateLimit(tokens_per_minute=250_000, images_per_minute=20),
+        "launch": RateLimit(tokens_per_minute=3_000_000, images_per_minute=150),
+        "grow": RateLimit(tokens_per_minute=8_000_000, images_per_minute=250),
     },
     "gpt-image-2.5-sunburst": {
-        "tier-1": RateLimit(tokens_per_minute=100_000, images_per_minute=5),
+        "build": RateLimit(tokens_per_minute=250_000, images_per_minute=20),
+        "launch": RateLimit(tokens_per_minute=3_000_000, images_per_minute=150),
+        "grow": RateLimit(tokens_per_minute=8_000_000, images_per_minute=250),
     },
-    # --- TTS: 500 RPM, 20K RPD ---
+    # --- TTS ---
     "gpt-4o-mini-tts": {
-        "tier-1": RateLimit(requests_per_minute=500, requests_per_day=20_000),
+        "build": RateLimit(requests_per_minute=2_000, tokens_per_minute=150_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=8_000_000),
     },
     "tts-1": {
-        "tier-1": RateLimit(requests_per_minute=500, requests_per_day=20_000),
+        "free": RateLimit(requests_per_minute=3, requests_per_day=200),
+        "build": RateLimit(requests_per_minute=2_500),
+        "launch": RateLimit(requests_per_minute=7_500),
+        "grow": RateLimit(requests_per_minute=10_000),
     },
     "tts-1-hd": {
-        "tier-1": RateLimit(requests_per_minute=500, requests_per_day=20_000),
+        "build": RateLimit(requests_per_minute=2_500),
+        "launch": RateLimit(requests_per_minute=7_500),
+        "grow": RateLimit(requests_per_minute=10_000),
     },
-    # --- Transcription: 50 RPM, 2K RPD ---
+    # --- Transcription ---
     "gpt-4o-transcribe": {
-        "tier-1": RateLimit(requests_per_minute=50, requests_per_day=2_000),
+        "build": RateLimit(requests_per_minute=2_000, tokens_per_minute=100_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=6_000_000),
     },
     "gpt-4o-mini-transcribe": {
-        "tier-1": RateLimit(requests_per_minute=50, requests_per_day=2_000),
+        "build": RateLimit(requests_per_minute=2_000, tokens_per_minute=150_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=8_000_000),
     },
     "gpt-4o-transcribe-diarize": {
-        "tier-1": RateLimit(requests_per_minute=50, requests_per_day=2_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=100_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=2_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=6_000_000),
     },
     "whisper-1": {
-        "tier-1": RateLimit(requests_per_minute=50, requests_per_day=2_000),
+        "free": RateLimit(requests_per_minute=3, requests_per_day=200),
+        "build": RateLimit(requests_per_minute=2_500),
+        "launch": RateLimit(requests_per_minute=7_500),
+        "grow": RateLimit(requests_per_minute=10_000),
     },
-    # --- Embeddings: 500 RPM, 1M TPM, 50K RPD ---
+    # --- Embeddings ---
     "text-embedding-3-large": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=1_000_000, requests_per_day=50_000),
+        "free": RateLimit(requests_per_minute=100, tokens_per_minute=40_000, requests_per_day=2_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=5_000_000, batch_queue_limit=500_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=4_000_000_000),
     },
     "text-embedding-3-small": {
-        "tier-1": RateLimit(requests_per_minute=500, tokens_per_minute=1_000_000, requests_per_day=50_000),
+        "free": RateLimit(requests_per_minute=100, tokens_per_minute=40_000, requests_per_day=2_000),
+        "build": RateLimit(requests_per_minute=5_000, tokens_per_minute=1_000_000, batch_queue_limit=20_000_000),
+        "launch": RateLimit(requests_per_minute=10_000, tokens_per_minute=5_000_000, batch_queue_limit=500_000_000),
+        "grow": RateLimit(requests_per_minute=10_000, tokens_per_minute=10_000_000, batch_queue_limit=4_000_000_000),
     },
 }
