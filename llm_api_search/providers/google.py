@@ -1083,6 +1083,13 @@ _STATIC_MODELS = [
         max_file_size_mb=None,
         cost_per_minute=0.0064,
     ),
+    MusicModelInfo(
+        model_id='lyria-4',
+        display_name='Lyria 4',
+        description='Music Generation model',
+        cost_per_second=None,  # TODO: add pricing
+        cost_per_song=None,  # TODO: add pricing
+    ),
 ]
 
 
