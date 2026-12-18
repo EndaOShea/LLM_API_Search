@@ -1425,10 +1425,17 @@ _STATIC_MODELS = [
 # update and had to be found and added by hand.
 _LIVE_GPT_GENERATION_RE = re.compile(r"gpt-\d")
 _LIVE_PREFIXES = ("o3", "o4", "gpt-image-", "tts-", "whisper-", "text-embedding-")
+# Vertical / trusted-access configurations of the general models (the rate
+# card's "Specialized models" table: Healthcare and Legal configurations,
+# Cyber, Rosalind). They have no model pages, specs or rate limits, so they
+# would only ever land as half-empty stubs; the catalog tracks the base models.
+_LIVE_SPECIALIZED_RE = re.compile(r"-(healthcare|law|cyber)(-|$)|rosalind")
 
 
 def _is_tracked_live_id(model_id: str) -> bool:
     """True if a live ``/v1/models`` ID belongs to a family the catalog tracks."""
+    if _LIVE_SPECIALIZED_RE.search(model_id):
+        return False
     return bool(_LIVE_GPT_GENERATION_RE.match(model_id)) or model_id.startswith(_LIVE_PREFIXES)
 
 
