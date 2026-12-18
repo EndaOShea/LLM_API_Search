@@ -824,6 +824,13 @@ _STATIC_MODELS = [
         input_cost_per_mtok=0.025,
     ),
     MusicModelInfo(
+        model_id='lyria-4',
+        display_name='Lyria 4',
+        description='Music generation and editing model: 48 kHz stereo songs (~45 s to 5 min, MP3 or WAV) with a song plan and lyrics. Accepts instrumental audio references; supports multi-turn and single-stem edits. Paid tier only, billed per request including each edit turn. Requires API version v1beta.',
+        cost_per_second=None,  # Google bills this line per song, not per second
+        cost_per_song=0.1,
+    ),
+    MusicModelInfo(
         model_id='lyria-3.5',
         display_name='Lyria 3.5',
         description='Music Generation model',
@@ -1082,13 +1089,6 @@ _STATIC_MODELS = [
         supported_input_formats=[],
         max_file_size_mb=None,
         cost_per_minute=0.0064,
-    ),
-    MusicModelInfo(
-        model_id='lyria-4',
-        display_name='Lyria 4',
-        description='Music Generation model',
-        cost_per_second=None,  # TODO: add pricing
-        cost_per_song=None,  # TODO: add pricing
     ),
 ]
 

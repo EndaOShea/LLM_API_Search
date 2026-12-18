@@ -1415,97 +1415,6 @@ _STATIC_MODELS = [
         max_images_per_request=None,
         cost_per_image=0.04347,
     ),
-    TextModelInfo(
-        model_id='gpt-6-astra-healthcare',
-        display_name='gpt-6-astra-healthcare',
-        description='',
-        context_window=None,
-        max_output_tokens=None,
-        supports_vision=False,
-        supports_tool_use=False,
-        supports_image_generation=False,
-        supports_computer_use=False,
-        input_cost_per_mtok=None,  # TODO: add pricing
-        output_cost_per_mtok=None,  # TODO: add pricing
-    ),
-    TextModelInfo(
-        model_id='gpt-6-luna-healthcare',
-        display_name='gpt-6-luna-healthcare',
-        description='',
-        context_window=None,
-        max_output_tokens=None,
-        supports_vision=False,
-        supports_tool_use=False,
-        supports_image_generation=False,
-        supports_computer_use=False,
-        input_cost_per_mtok=None,  # TODO: add pricing
-        output_cost_per_mtok=None,  # TODO: add pricing
-    ),
-    TextModelInfo(
-        model_id='gpt-6.1-sol-healthcare',
-        display_name='gpt-6.1-sol-healthcare',
-        description='',
-        context_window=None,
-        max_output_tokens=None,
-        supports_vision=False,
-        supports_tool_use=False,
-        supports_image_generation=False,
-        supports_computer_use=False,
-        input_cost_per_mtok=None,  # TODO: add pricing
-        output_cost_per_mtok=None,  # TODO: add pricing
-    ),
-    TextModelInfo(
-        model_id='gpt-6.1-terra-healthcare',
-        display_name='gpt-6.1-terra-healthcare',
-        description='',
-        context_window=None,
-        max_output_tokens=None,
-        supports_vision=False,
-        supports_tool_use=False,
-        supports_image_generation=False,
-        supports_computer_use=False,
-        input_cost_per_mtok=None,  # TODO: add pricing
-        output_cost_per_mtok=None,  # TODO: add pricing
-    ),
-    TextModelInfo(
-        model_id='gpt-6.2-astra-healthcare',
-        display_name='gpt-6.2-astra-healthcare',
-        description='',
-        context_window=None,
-        max_output_tokens=None,
-        supports_vision=False,
-        supports_tool_use=False,
-        supports_image_generation=False,
-        supports_computer_use=False,
-        input_cost_per_mtok=None,  # TODO: add pricing
-        output_cost_per_mtok=None,  # TODO: add pricing
-    ),
-    TextModelInfo(
-        model_id='gpt-6.2-sol-healthcare',
-        display_name='gpt-6.2-sol-healthcare',
-        description='',
-        context_window=None,
-        max_output_tokens=None,
-        supports_vision=False,
-        supports_tool_use=False,
-        supports_image_generation=False,
-        supports_computer_use=False,
-        input_cost_per_mtok=None,  # TODO: add pricing
-        output_cost_per_mtok=None,  # TODO: add pricing
-    ),
-    TextModelInfo(
-        model_id='gpt-6.3-astra-healthcare',
-        display_name='gpt-6.3-astra-healthcare',
-        description='',
-        context_window=None,
-        max_output_tokens=None,
-        supports_vision=False,
-        supports_tool_use=False,
-        supports_image_generation=False,
-        supports_computer_use=False,
-        input_cost_per_mtok=None,  # TODO: add pricing
-        output_cost_per_mtok=None,  # TODO: add pricing
-    ),
 ]
 
 
@@ -1516,10 +1425,17 @@ _STATIC_MODELS = [
 # update and had to be found and added by hand.
 _LIVE_GPT_GENERATION_RE = re.compile(r"gpt-\d")
 _LIVE_PREFIXES = ("o3", "o4", "gpt-image-", "tts-", "whisper-", "text-embedding-")
+# Vertical / trusted-access configurations of the general models (the rate
+# card's "Specialized models" table: Healthcare and Legal configurations,
+# Cyber, Rosalind). They have no model pages, specs or rate limits, so they
+# would only ever land as half-empty stubs; the catalog tracks the base models.
+_LIVE_SPECIALIZED_RE = re.compile(r"-(healthcare|law|cyber)(-|$)|rosalind")
 
 
 def _is_tracked_live_id(model_id: str) -> bool:
     """True if a live ``/v1/models`` ID belongs to a family the catalog tracks."""
+    if _LIVE_SPECIALIZED_RE.search(model_id):
+        return False
     return bool(_LIVE_GPT_GENERATION_RE.match(model_id)) or model_id.startswith(_LIVE_PREFIXES)
 
 

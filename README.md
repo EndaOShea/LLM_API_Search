@@ -173,7 +173,7 @@ Models are organized by type, each with type-specific fields and pricing:
 | `audio_tts` | `AudioTTSModelInfo` | per 1M chars or tokens | tts-1, Gemini 3.1 Flash TTS, speech-2.8-hd |
 | `audio_transcription` | `AudioTranscriptionModelInfo` | per minute | Whisper, GPT-4o Transcribe |
 | `embedding` | `EmbeddingModelInfo` | per 1M tokens (input) | text-embedding-3-large |
-| `music` | `MusicModelInfo` | per second | Lyria 3.5, Music-2.6 |
+| `music` | `MusicModelInfo` | per second or per song | Lyria 4, Lyria 3.5, Music-2.6 |
 | `video` | `VideoModelInfo` | per second or per video | Veo 3.1, CogVideoX-3, Hailuo 2.3 |
 
 Filter by type using the MCP tool or programmatically:

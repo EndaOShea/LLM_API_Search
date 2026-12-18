@@ -46,11 +46,21 @@ def test_untracked_ids_are_ignored():
         assert not _is_tracked_live_id(mid), mid
 
 
+def test_specialized_configurations_are_ignored():
+    """Healthcare/Legal configurations, Cyber and Rosalind have no model pages,
+    specs or rate limits; tracking them only produced half-empty weekly stubs
+    (seven ``*-healthcare`` IDs in the 2026-12-18 update)."""
+    for mid in ("gpt-6.3-astra-healthcare", "gpt-6-luna-healthcare",
+                "gpt-6.2-astra-law", "gpt-6-cyber", "gpt-5.6-cyber",
+                "gpt-5.5-cyber-preview", "gpt-6-rosalind", "gpt-rosalind-research"):
+        assert not _is_tracked_live_id(mid), mid
+
+
 def test_live_fetch_keeps_gpt6_models(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     payload = {"data": [
         {"id": "gpt-6.3-astra"}, {"id": "gpt-6.1-terra"}, {"id": "gpt-5.5"},
-        {"id": "dall-e-3"},
+        {"id": "dall-e-3"}, {"id": "gpt-6.3-astra-healthcare"},
     ]}
     monkeypatch.setattr(urllib.request, "urlopen",
                         lambda req, timeout=None: _FakeResponse(payload))
@@ -61,3 +71,4 @@ def test_live_fetch_keeps_gpt6_models(monkeypatch):
     assert provider.live_fetch_error is None
     assert {"gpt-6.3-astra", "gpt-6.1-terra", "gpt-5.5"} <= ids
     assert "dall-e-3" not in ids
+    assert "gpt-6.3-astra-healthcare" not in ids
