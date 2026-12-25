@@ -15,9 +15,22 @@ from llm_api_search.providers.base import (
 
 _STATIC_MODELS = [
     TextModelInfo(
+        model_id='gemini-helium',
+        display_name='Gemini Helium',
+        description="Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks; the docs' recommended starting model. Succeeds Gemini 4 Hydrogen. Text/image/video/audio/document input, text output. Thinking via thinkingLevel (minimal/low/medium/high/xhigh, default high). 65,536 output tokens by default; long decode raises this to 1,048,576, shared with input in one context window. Implicit caching only. Available on the free tier.",
+        context_window=1_048_576,
+        max_output_tokens=65_536,
+        supports_vision=True,
+        supports_tool_use=True,
+        supports_image_generation=False,
+        supports_computer_use=True,
+        input_cost_per_mtok=1.5,
+        output_cost_per_mtok=7.5,
+    ),
+    TextModelInfo(
         model_id='gemini-4-hydrogen',
         display_name='Gemini 4 Hydrogen',
-        description='Fast, efficient Gemini 4 model for everyday coding and agentic workflows; the model used throughout the quickstart. Text/image/video/audio/PDF input, text output. Thinking via thinkingLevel (low/medium/high/xhigh, default high). 65,536 output tokens by default; long decode raises this to 1,048,576. Implicit caching only. Available on the free tier.',
+        description='Fast, efficient Gemini 4 model for everyday coding and agentic workflows. Succeeded by Gemini Helium, which Google recommends upgrading to. Text/image/video/audio/PDF input, text output. Thinking via thinkingLevel (low/medium/high/xhigh, default high). 65,536 output tokens by default; long decode raises this to 1,048,576. Implicit caching only. Available on the free tier.',
         context_window=1_048_576,
         max_output_tokens=65_536,
         supports_vision=True,

@@ -75,6 +75,24 @@ RATE_LIMITS: dict[str, dict[str, RateLimit]] = {
             output_tokens_per_minute=800_000,
         ),
     },
+    # Opus 5.6 and Opus 5.5 share one row (same limits, shared bucket).
+    "claude-opus-5-6": {
+        "start": RateLimit(
+            requests_per_minute=4_000,
+            input_tokens_per_minute=2_000_000,
+            output_tokens_per_minute=400_000,
+        ),
+        "build": RateLimit(
+            requests_per_minute=10_000,
+            input_tokens_per_minute=5_000_000,
+            output_tokens_per_minute=1_000_000,
+        ),
+        "scale": RateLimit(
+            requests_per_minute=13_000,
+            input_tokens_per_minute=10_000_000,
+            output_tokens_per_minute=2_000_000,
+        ),
+    },
     # Own bucket per footnote 2 ("Claude Opus 5.5 and Claude Opus 5 each have a
     # separate rate limit"); same token limits as Opus 5, higher RPM.
     "claude-opus-5-5": {
@@ -158,6 +176,24 @@ RATE_LIMITS: dict[str, dict[str, RateLimit]] = {
         ),
         "scale": RateLimit(
             requests_per_minute=10_000,
+            input_tokens_per_minute=10_000_000,
+            output_tokens_per_minute=2_000_000,
+        ),
+    },
+    # Sonnet 5.6 and Sonnet 5.5 share one row (same limits, shared bucket).
+    "claude-sonnet-5-6": {
+        "start": RateLimit(
+            requests_per_minute=4_000,
+            input_tokens_per_minute=2_000_000,
+            output_tokens_per_minute=400_000,
+        ),
+        "build": RateLimit(
+            requests_per_minute=10_000,
+            input_tokens_per_minute=5_000_000,
+            output_tokens_per_minute=1_000_000,
+        ),
+        "scale": RateLimit(
+            requests_per_minute=13_000,
             input_tokens_per_minute=10_000_000,
             output_tokens_per_minute=2_000_000,
         ),

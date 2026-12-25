@@ -70,7 +70,7 @@ THINKING_CONFIGS: dict[str, ThinkingConfig] = {
     ),
     # Thinking page (verified 2026-11-16): Carbon "On (medium)" with
     # low/medium/high like Argon; Hydrogen "On (high)" and adds "xhigh".
-    # "minimal" is not supported on any Gemini 4 model.
+    # "minimal" is not supported on any Gemini 4 model except Helium.
     "gemini-4-carbon": _gemini3(
         "medium", can_disable=False, levels=["low", "medium", "high"],
     ),
@@ -80,6 +80,12 @@ THINKING_CONFIGS: dict[str, ThinkingConfig] = {
     # Neon (thinking page, verified 2026-11-20): "On (high)" with xhigh, like Hydrogen.
     "gemini-4-neon": _gemini3(
         "high", can_disable=False, levels=["low", "medium", "high", "xhigh"],
+    ),
+    # Helium (thinking page, verified 2026-12-25): "On (high)", and the only
+    # Gemini 4 model that accepts "minimal" (near-off, not a full disable).
+    "gemini-helium": _gemini3(
+        "high", can_disable=False,
+        levels=["minimal", "low", "medium", "high", "xhigh"],
     ),
     # Gemini 3.x (thinking levels)
     "gemini-3-pro-preview": _gemini3("high", can_disable=False),

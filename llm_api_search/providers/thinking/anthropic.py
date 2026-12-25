@@ -77,6 +77,19 @@ THINKING_CONFIGS: dict[str, ThinkingConfig] = {
                                "returns a 400. Manual budget_tokens is rejected (400). "
                                "display defaults to 'omitted'.",
     ),
+    # Opus 5.6 migration guide 'Request requirements' (effort low..max, default medium).
+    "claude-opus-5-6": ThinkingConfig(
+        supported=True, mode=ThinkingMode.EFFORT_LEVELS,
+        parameter="output_config.effort",
+        levels=["low", "medium", "high", "xhigh", "max"],
+        default_level="medium", can_disable=False,
+        sampling_params_allowed=_SAMPLING_LOCKED_ALWAYS,
+        notes=_ADAPTIVE_NOTE + "Adaptive thinking is always on; thinking={type:'disabled'} and "
+                               "thinking={type:'between_tools'} both return a 400. Manual "
+                               "budget_tokens is rejected (400). Default effort is medium. Forced tool use "
+                               "(tool_choice any/tool) is rejected. temperature/top_p/top_k must be "
+                               "omitted (400 even at default values). display defaults to 'omitted'.",
+    ),
     # Effort page: all five levels, default "medium" (every other effort model
     # defaults to "high"); thinking={type:'disabled'} 400s at every level.
     "claude-opus-5-5": ThinkingConfig(
@@ -145,6 +158,19 @@ THINKING_CONFIGS: dict[str, ThinkingConfig] = {
         notes=_ADAPTIVE_NOTE + "Adaptive thinking is on by default (unlike Sonnet 4.6, where "
                                "no thinking field means no thinking). Manual budget_tokens is "
                                "rejected (400), same as Opus 4.8/4.7.",
+    ),
+    # Sonnet 5.6 migration guide: thinking cannot be turned off; default effort medium.
+    "claude-sonnet-5-6": ThinkingConfig(
+        supported=True, mode=ThinkingMode.EFFORT_LEVELS,
+        parameter="output_config.effort",
+        levels=["low", "medium", "high", "xhigh", "max"],
+        default_level="medium", can_disable=False,
+        sampling_params_allowed=_SAMPLING_LOCKED_ALWAYS,
+        notes=_ADAPTIVE_NOTE + "Adaptive thinking is always on; thinking={type:'disabled'} and "
+                               "thinking={type:'between_tools'} both return a 400. Manual "
+                               "budget_tokens is rejected (400). Default effort is medium. Forced tool use "
+                               "(tool_choice any/tool) is rejected. temperature/top_p/top_k must be "
+                               "omitted (400 even at default values). display defaults to 'omitted'.",
     ),
     # Thinking-troubleshooting table: Sonnet 5.5 rejects both "enabled" and
     # "disabled"; its off switch is "between_tools", which no other model
