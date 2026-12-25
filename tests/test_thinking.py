@@ -122,6 +122,15 @@ def test_google_3_pro_effort_levels():
     assert tc.default_level == "high"
 
 
+def test_google_flash_lite_defaults_to_minimal():
+    # The thinking page lists both as "On (minimal)", unlike the larger Flash
+    # models, which default to medium.
+    for mid in ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]:
+        tc = get_thinking_config("google", mid)[mid]
+        assert tc.default_level == "minimal", mid
+        assert tc.levels == ["minimal", "low", "medium", "high"], mid
+
+
 def test_google_gemma_is_not_thinking():
     tc = get_thinking_config("google", "gemma-3-27b-it")["gemma-3-27b-it"]
     assert tc.supported is False
