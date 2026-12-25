@@ -1090,6 +1090,32 @@ _STATIC_MODELS = [
         max_file_size_mb=None,
         cost_per_minute=0.0064,
     ),
+    TextModelInfo(
+        model_id='gemini-helium',
+        display_name='Gemini Helium',
+        description='Gemini Helium',
+        context_window=1_048_576,
+        max_output_tokens=65_536,
+        supports_vision=False,
+        supports_tool_use=False,
+        supports_image_generation=False,
+        supports_computer_use=False,
+        input_cost_per_mtok=None,  # TODO: add pricing
+        output_cost_per_mtok=None,  # TODO: add pricing
+    ),
+    TextModelInfo(
+        model_id='gemini-4-helium',
+        display_name='Gemini 4 Helium',
+        description='Gemini 4 Helium',
+        context_window=1_048_576,
+        max_output_tokens=65_536,
+        supports_vision=False,
+        supports_tool_use=False,
+        supports_image_generation=False,
+        supports_computer_use=False,
+        input_cost_per_mtok=None,  # TODO: add pricing
+        output_cost_per_mtok=None,  # TODO: add pricing
+    ),
 ]
 
 

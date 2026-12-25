@@ -285,6 +285,32 @@ _STATIC_MODELS = [
         input_cost_per_mtok=0.1,
         output_cost_per_mtok=0.5,
     ),
+    TextModelInfo(
+        model_id='claude-sonnet-5-6',
+        display_name='Claude Sonnet 5.6',
+        description='',
+        context_window=None,
+        max_output_tokens=None,
+        supports_vision=False,
+        supports_tool_use=False,
+        supports_image_generation=False,
+        supports_computer_use=False,
+        input_cost_per_mtok=None,  # TODO: add pricing
+        output_cost_per_mtok=None,  # TODO: add pricing
+    ),
+    TextModelInfo(
+        model_id='claude-opus-5-6',
+        display_name='Claude Opus 5.6',
+        description='',
+        context_window=None,
+        max_output_tokens=None,
+        supports_vision=False,
+        supports_tool_use=False,
+        supports_image_generation=False,
+        supports_computer_use=False,
+        input_cost_per_mtok=None,  # TODO: add pricing
+        output_cost_per_mtok=None,  # TODO: add pricing
+    ),
 ]
 
 _API_VERSION = "2023-06-01"
