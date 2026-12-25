@@ -102,6 +102,13 @@ RATE_LIMITS: dict[str, dict[str, RateLimit]] = {
         "tier-2": RateLimit(batch_queue_limit=400_000_000),
         "tier-3": RateLimit(batch_queue_limit=1_000_000_000),
     },
+    # Helium (verified 2026-12-25): only batch enqueued tokens are published.
+    # Free-tier eligible, but the batch table has no Free column.
+    "gemini-helium": {
+        "tier-1": RateLimit(batch_queue_limit=3_000_000),
+        "tier-2": RateLimit(batch_queue_limit=400_000_000),
+        "tier-3": RateLimit(batch_queue_limit=1_000_000_000),
+    },
     # Neon (verified 2026-11-20): only batch enqueued tokens are published,
     # same as the rest of Gemini 4. Free-tier eligibility isn't stated.
     "gemini-4-neon": {

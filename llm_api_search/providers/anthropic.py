@@ -138,7 +138,7 @@ _STATIC_MODELS = [
         supports_vision=True,
         supports_tool_use=True,
         supports_image_generation=False,
-        supports_computer_use=False,
+        supports_computer_use=True,
         input_cost_per_mtok=2.0,
         output_cost_per_mtok=10.0,
     ),

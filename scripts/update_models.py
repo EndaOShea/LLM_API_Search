@@ -60,7 +60,8 @@ _PROVIDER_FILES = {
 
 # Models to exclude from updates — per provider, IDs that must not be
 # auto-added to _STATIC_MODELS. Two reasons qualify:
-#   * superseded/deprecated IDs, or generic aliases (inception, deepseek);
+#   * superseded/deprecated IDs, generic aliases, or alternate names for a
+#     model curated under its documented ID (inception, deepseek, google);
 #   * models the live /models endpoint already serves but the provider has
 #     not yet published a per-token rate card for (zai glm-5.3). Every static
 #     model must carry pricing, and pricing is never guessed, so such a model
@@ -70,6 +71,9 @@ _PROVIDER_FILES = {
 _EXCLUDED_MODELS: dict[str, set[str]] = {
     "inception": {"mercury", "mercury-coder"},
     "deepseek": {"deepseek-chat", "deepseek-reasoner"},
+    # The live API lists Gemini Helium twice. Google documents and prices only
+    # `gemini-helium`, and its docs redirect the gemini-4-helium page there.
+    "google": {"gemini-4-helium"},
 }
 
 # Regex that matches the entire `_STATIC_MODELS = [...]` block.
