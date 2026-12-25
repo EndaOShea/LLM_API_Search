@@ -289,6 +289,31 @@ _OUTPUT_UNBILLED = {
 }
 
 
+# Models the computer use tool's page names, either in its supported-model list
+# or in its "Earlier tool versions" table (verified 2026-12-25). /v1/models does
+# not report this and the field defaults to False, so a missed one looks like a
+# real "unsupported" rather than a gap.
+# https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
+_ANTHROPIC_COMPUTER_USE = {
+    "claude-fable-5-2", "claude-fable-5-1", "claude-fable-5",
+    "claude-opus-5-6", "claude-opus-5-5", "claude-opus-5",
+    "claude-opus-4-8", "claude-opus-4-7", "claude-opus-4-6",
+    "claude-opus-4-5-20251101", "claude-opus-4-1-20250805", "claude-opus-4-20250514",
+    "claude-sonnet-5-6", "claude-sonnet-5-5", "claude-sonnet-5",
+    "claude-sonnet-4-6", "claude-sonnet-4-5-20250929", "claude-sonnet-4-20250514",
+    "claude-haiku-5-5", "claude-haiku-4-5-20251001",
+}
+
+
+def test_anthropic_computer_use_flags():
+    models = {m.model_id: m for m in discover_provider("anthropic", live=False).models}
+    wrong = [
+        mid for mid in sorted(_ANTHROPIC_COMPUTER_USE & models.keys())
+        if not models[mid].supports_computer_use
+    ]
+    assert not wrong, f"documented as supporting computer use: {wrong}"
+
+
 def test_model_pricing_fields():
     """All static GA models should have type-appropriate pricing set.
 

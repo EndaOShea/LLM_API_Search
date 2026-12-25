@@ -105,8 +105,10 @@ THINKING_CONFIGS: dict[str, ThinkingConfig] = {
     "gemini-3.8-flash": _gemini3(
         "medium", can_disable=False, levels=["low", "medium", "high"],
     ),
-    "gemini-3.1-flash-lite": _gemini3("medium", can_disable=False),
-    "gemini-3.5-flash-lite": _gemini3("medium", can_disable=False),
+    # Flash-Lite (thinking page, verified 2026-12-25): "On (minimal)", unlike the
+    # larger Flash models' medium.
+    "gemini-3.1-flash-lite": _gemini3("minimal", can_disable=False),
+    "gemini-3.5-flash-lite": _gemini3("minimal", can_disable=False),
     # Robotics-ER 2 (thinkingLevel). Docs don't publish its default level —
     # "high" is the Gemini 3 family default; docs recommend "medium" to
     # balance latency vs performance.
